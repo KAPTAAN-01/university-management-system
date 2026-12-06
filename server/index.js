@@ -25,7 +25,11 @@ app.get("/v1/api/", (req, res) => {
     res.status(200).send({ success: true, message: "UMS server is active!"});
 })
 
-// listening
-app.listen(PORT, () => {
-    console.log(`Server started at localhost:${PORT}.`);
-});
+// listening (only when run directly, not on Vercel serverless)
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server started at localhost:${PORT}.`);
+    });
+}
+
+module.exports = app;
